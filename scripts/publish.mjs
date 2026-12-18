@@ -1,10 +1,9 @@
 // Sends this release to the Sqiril apps list, run by the release workflow after the GitHub release exists. GitHub Actions gives the run
 // a signed token that names this repo and tag (OIDC, audience "sqiril-apps"); the list checks it, downloads the zip from the release and
-// compares it with release/index-entry.json, so no secret is stored here. The list's address comes from SQIRIL_APPS_API.
+// compares it with release/index-entry.json, so no secret is stored here. The site is the public Sqiril site unless SQIRIL_CLOUD_API names another.
 import fs from 'node:fs';
 
-const api = (process.env.SQIRIL_APPS_API || '').replace(/\/+$/, '');
-if (!api) { console.log('SQIRIL_APPS_API is not set: not sending this release to the apps list.'); process.exit(0); }
+const api = (process.env.SQIRIL_CLOUD_API || 'https://sqiril-copilot-site.akshara-sms.workers.dev').replace(/\/+$/, '');
 const { ACTIONS_ID_TOKEN_REQUEST_URL: tokenUrl, ACTIONS_ID_TOKEN_REQUEST_TOKEN: tokenAuth } = process.env;
 if (!tokenUrl || !tokenAuth) { console.error('No GitHub Actions token: the workflow needs "permissions: id-token: write".'); process.exit(1); }
 
