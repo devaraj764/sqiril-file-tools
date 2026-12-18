@@ -1,0 +1,191 @@
+{
+  "id": "file-tools",
+  "name": "File tools",
+  "version": "0.1.0",
+  "description": "Lets the Copilot preview, manage and edit files in the folders you choose: Word, Excel, PowerPoint, PDF pages, pictures, zip files, old Office files and any spreadsheet.",
+  "about": "Preview any file. Find, copy, move, rename and delete files (deleted files go to a \"Deleted by Sqiril\" folder, never erased). Read, make and edit Word, Excel and PowerPoint files. Join, split, rotate and pick PDF pages, or make a PDF from pictures. Resize, crop, turn and convert pictures. List, unpack and make zip files. Read old .doc files and .xls, .ods, .numbers or .csv spreadsheets. Changes are saved as a copy unless you say to replace the file.",
+  "author": "Sqiril",
+  "homepage": "https://github.com/devaraj764/sqiril-file-tools",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "minSqirilVersion": "0.1.0",
+  "run": {
+    "command": "node",
+    "args": [
+      "src/server.js"
+    ]
+  },
+  "folders": true,
+  "tools": [
+    {
+      "name": "file_preview",
+      "does": "Look at any file or folder quickly, whatever its kind: the first lines of a text or code file, the text of a Word, PowerPoint, OpenDocument or old .doc file, the first rows of any spreadsheet, the details of a PDF or picture, what is inside a zip, or what is in a folder",
+      "changes": false
+    },
+    {
+      "name": "files_list",
+      "does": "List what is in a folder: each file with its size and when it last changed, and each folder (marked with a slash)",
+      "changes": false
+    },
+    {
+      "name": "files_find",
+      "does": "Find files and folders under a folder (and all its subfolders) whose name contains the given text, case ignored",
+      "changes": false
+    },
+    {
+      "name": "file_info",
+      "does": "Details of one file or folder: kind, size, when it was made and last changed; for a folder, how many items it holds and their total size",
+      "changes": false
+    },
+    {
+      "name": "file_copy",
+      "does": "Copy a file or a whole folder",
+      "changes": true
+    },
+    {
+      "name": "file_move",
+      "does": "Move or rename a file or folder",
+      "changes": true
+    },
+    {
+      "name": "folder_create",
+      "does": "Make a new folder (and any missing folders above it)",
+      "changes": true
+    },
+    {
+      "name": "file_delete",
+      "does": "Delete a file or folder by moving it into the \"Deleted by Sqiril\" folder at the top of the allowed folder, where the user can get it back",
+      "changes": true
+    },
+    {
+      "name": "docx_read",
+      "does": "Read the text of a Word (.docx) file",
+      "changes": false
+    },
+    {
+      "name": "docx_create",
+      "does": "Make a new Word file from simple markdown (\"# heading\", \"- bullet\", \"1",
+      "changes": true
+    },
+    {
+      "name": "docx_replace_text",
+      "does": "Replace text inside a Word file",
+      "changes": true
+    },
+    {
+      "name": "xlsx_read",
+      "does": "Read an Excel (.xlsx) file: each visible sheet as CSV with the values as Excel shows them",
+      "changes": false
+    },
+    {
+      "name": "xlsx_create",
+      "does": "Make a new Excel file from CSV text",
+      "changes": true
+    },
+    {
+      "name": "xlsx_set_cells",
+      "does": "Change cells in an Excel file",
+      "changes": true
+    },
+    {
+      "name": "pdf_info",
+      "does": "Details of a PDF: number of pages, page size, title and author when set",
+      "changes": false
+    },
+    {
+      "name": "pdf_merge",
+      "does": "Join several PDFs into one, in the order given",
+      "changes": true
+    },
+    {
+      "name": "pdf_pages",
+      "does": "Make a new PDF from some pages of one: keep only the pages listed, in the order listed (so it can also reorder or repeat pages), or with remove true, everything except them",
+      "changes": true
+    },
+    {
+      "name": "pdf_split",
+      "does": "Split a PDF into several files of `every` pages each (1 = one file per page), saved as \"<name> - part 1.pdf\"… in the given folder (the PDF's own folder when left out)",
+      "changes": true
+    },
+    {
+      "name": "pdf_rotate",
+      "does": "Turn pages of a PDF by 90, 180 or 270 degrees clockwise: all pages, or only those listed (like \"2, 4-6\")",
+      "changes": true
+    },
+    {
+      "name": "pdf_from_images",
+      "does": "Make a PDF from pictures (PNG, JPEG, GIF, BMP or TIFF), one picture per page, in the order given",
+      "changes": true
+    },
+    {
+      "name": "pptx_read",
+      "does": "Read the text of a PowerPoint (.pptx) file, slide by slide, with the speaker notes when notes is true",
+      "changes": false
+    },
+    {
+      "name": "pptx_create",
+      "does": "Make a new PowerPoint (.pptx) deck",
+      "changes": true
+    },
+    {
+      "name": "pptx_replace_text",
+      "does": "Replace text on the slides of a PowerPoint (.pptx) file",
+      "changes": true
+    },
+    {
+      "name": "image_info",
+      "does": "Details of a picture: width and height in pixels, format and file size",
+      "changes": false
+    },
+    {
+      "name": "image_resize",
+      "does": "Resize a picture",
+      "changes": true
+    },
+    {
+      "name": "image_crop",
+      "does": "Cut out a rectangle of a picture: x and y are its top-left corner in pixels from the top-left of the picture",
+      "changes": true
+    },
+    {
+      "name": "image_rotate",
+      "does": "Turn a picture clockwise by 90, 180 or 270 degrees, and/or flip it (mirror) horizontally or vertically",
+      "changes": true
+    },
+    {
+      "name": "image_convert",
+      "does": "Save a picture in another format: PNG, JPEG, GIF, BMP or TIFF, chosen by the ending of `to`, or by `format` to save next to the original with the same name",
+      "changes": true
+    },
+    {
+      "name": "zip_list",
+      "does": "List what is inside a zip file, with each file's size",
+      "changes": false
+    },
+    {
+      "name": "zip_extract",
+      "does": "Unpack a zip file into a folder: by default a new folder named after the zip, next to it",
+      "changes": true
+    },
+    {
+      "name": "zip_create",
+      "does": "Make a zip file from files and folders (a folder goes in with everything inside it)",
+      "changes": true
+    },
+    {
+      "name": "doc_read",
+      "does": "Read the text of an old Word file (.doc, Word 97-2003), with its headers, footers and footnotes when there are any",
+      "changes": false
+    },
+    {
+      "name": "sheet_read",
+      "does": "Read a spreadsheet in any common format (.xls, .xlsx, .ods, Apple .numbers, .csv) as comma-separated rows, sheet by sheet",
+      "changes": false
+    },
+    {
+      "name": "sheet_convert",
+      "does": "Turn a spreadsheet (.xls, .xlsx, .ods, .numbers or .csv) into .xlsx, .ods or .csv, chosen by the ending of `to`",
+      "changes": true
+    }
+  ]
+}

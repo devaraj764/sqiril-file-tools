@@ -1,0 +1,31 @@
+# On a version tag (v0.1.0…): build and test the app, record where the zip came from (a signed build attestation that anyone can check
+# with `gh attestation verify`), and publish the zip and its apps-list entry as a GitHub release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: The tag matches app.json
+        run: test "v$(node -p "require('./app.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - run: npm test
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release/*.zip
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/*.zip release/index-entry.json --title "File tools $GITHUB_REF_NAME" --notes "Install it from the Apps page in Sqiril Copilot, or unpack the zip and choose Install from a folder."
