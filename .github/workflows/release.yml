@@ -1,5 +1,6 @@
 # On a version tag (v0.1.0…): build and test the app, record where the zip came from (a signed build attestation that anyone can check
-# with `gh attestation verify`), and publish the zip and its apps-list entry as a GitHub release.
+# with `gh attestation verify`), publish the zip and its apps-list entry as a GitHub release, and send it to the Sqiril apps list
+# (the repo variable SQIRIL_APPS_API names the list's site; without it this last step is skipped).
 name: Release
 on:
   push:
@@ -29,3 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" release/*.zip release/index-entry.json --title "File tools $GITHUB_REF_NAME" --notes "Install it from the Apps page in Sqiril Copilot, or unpack the zip and choose Install from a folder."
+      - name: Send it to the Sqiril apps list
+        env:
+          SQIRIL_APPS_API: ${{ vars.SQIRIL_APPS_API }}
+        run: node scripts/publish.mjs
