@@ -20,6 +20,22 @@ It replaces the separate "Word documents" and "Excel spreadsheets" apps, with th
 
 Reading a PDF's text stays in Sqiril itself. WebP and HEIC pictures are not supported yet.
 
+## What it is for, and what it is not
+
+File tools is the Copilot's background worker for files and folders. It has no screen. It finds, copies, moves and deletes files, makes new files from a request, converts between formats, works on PDF pages, pictures and zip files, and reads any common format.
+
+Editing inside a document, by you or by the Copilot with you watching, belongs to the editor apps, each in its own repo:
+
+| App | Edits |
+|---|---|
+| [Sheets](https://github.com/devaraj764/sqiril-sheets) | Spreadsheets |
+| [Docs](https://github.com/devaraj764/sqiril-docs) | Word documents |
+| [Slides](https://github.com/devaraj764/sqiril-slides) | Presentations |
+| [PDF](https://github.com/devaraj764/sqiril-pdf) | PDF markup, forms and signing (page work stays here) |
+| [Notes](https://github.com/devaraj764/sqiril-notes) | Markdown and text |
+
+Until each editor ships, the in-document edits File tools has today stay here: `docx_replace_text`, `xlsx_set_cells` and `pptx_replace_text`. Shared code lives in [sqiril-app-sdk](https://github.com/devaraj764/sqiril-app-sdk).
+
 ## How it keeps your files safe
 
 - **Only the folders you choose.** Sqiril runs the app inside Node's sandbox, allowed to read its own code and the folders you chose, and to change only those folders. It cannot start other programs.
